@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/frog.svg">
+  <title>Wiki | Pondcraft</title>
+  <link rel="stylesheet" href="assets/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <!-- BEGIN header -->
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="images/pondcraft-new-banner-clean-frogless-LARGE.png" alt="Pondcraft home" width="1140" height="215">
+      </a>
+      <button class="toggle" aria-controls="links" aria-expanded="false" aria-label="Navigation" hidden></button>
+      <nav id="links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="rules.html">Rules</a>
+        <a href="wiki.html" aria-current="page">Wiki</a>
+        <a href="vote.html">Vote</a>
+        <a href="apply.html">Apply</a>
+        <a href="store.html">Store</a>
+      </nav>
+    </div>
+  </header>
+  <!-- END header -->
+
+  <main>
+    <section class="dark intro">
+      <div class="wrap">
+        <div class="tag">Player Guides</div>
+        <h1>Pondcraft Wiki</h1>
+        <p>Connection help, common commands and survival tips.</p>
+      </div>
+    </section>
+
+    <div class="wrap section narrow">
+      <div class="section-heading">
+        <input type="search" placeholder="Search guides" aria-label="Search guides" hidden>
+        <p role="status" hidden>No matches. Try another keyword.</p>
+        <button class="btn play" popovertarget="play">Play</button>
+      </div>
+
+      <details>
+        <summary>Connecting with Java Edition</summary>
+        <p>From Multiplayer, choose Add Server. Enter Pondcraft as the name and paste the Java address into Server Address. Select Done, choose Pondcraft and click Join Server.</p>
+      </details>
+
+      <details>
+        <summary>Connecting with Bedrock Edition</summary>
+        <p>On devices with Add Server, open Play → Servers → Add Server. Enter Pondcraft, the Bedrock address and the listed port. Save and select the server to join.</p>
+      </details>
+
+      <details>
+        <summary>Trouble joining?</summary>
+        <p>Check the address for extra spaces and confirm you chose the right edition. Check the port on Bedrock and look for maintenance notices in News.</p>
+      </details>
+
+      <details>
+        <summary>Useful commands</summary>
+        <p>Type /help to see available commands. Use /list to check who is online and /msg followed by a player name and message to chat privately, where enabled.</p>
+      </details>
+
+      <details>
+        <summary>Your first night</summary>
+        <p>Collect logs, craft a workbench and gather stone for tools. Light your shelter with torches and use a bed to set your respawn point before exploring.</p>
+      </details>
+
+      <details>
+        <summary>Reporting a problem</summary>
+        <p>Note the time, location and player names. Send screenshots privately to the moderation team on Discord. Keep personal details out of public chat.</p>
+      </details>
+    </div>
+  </main>
+
+  <!-- BEGIN footer -->
+  <footer>
+    <div class="wrap section">
+      <div class="section-heading">
+        <a class="brand" href="index.html">
+          <img src="images/pondcraft-new-banner-clean-frogless-LARGE.png" alt="Pondcraft home" width="1140" height="215">
+        </a>
+        <a class="btn outline discord" href="https://discord.gg/2QHwwGSCma" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="rules.html">Rules</a>
+        <a href="wiki.html" aria-current="page">Wiki</a>
+        <a href="vote.html">Vote</a>
+        <a href="apply.html">Apply</a>
+        <a href="store.html">Store</a>
+      </nav>
+      <p>&copy; 2026 Pondcraft &middot; Not affiliated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+  <!-- END footer -->
+  <!-- BEGIN connection -->
+  <div popover id="play" aria-labelledby="play-title">
+    <button class="close" popovertarget="play" popovertargetaction="hide" aria-label="Close"></button>
+    <h2 id="play-title">Play Pondcraft</h2>
+
+    <h3>Java Edition</h3>
+    <div class="server-address">
+      <code>minecraft.pondcraft.net</code>
+    </div>
+
+    <h3>Bedrock Edition</h3>
+    <div class="server-address">
+      <code>minecraft.pondcraft.net</code>
+    </div>
+    <p>Port <strong>19132</strong></p>
+
+    <a class="more" href="wiki.html">Connection guide</a>
+  </div>
+  <!-- END connection -->
+</body>
+</html>
