@@ -445,13 +445,8 @@ article {
   box-shadow: inset 0 3px 12px #214b3a1c;
 }
 
-.tint .outline {
-  border-color: #93b5aa;
+.tint .discord {
   margin-top: 18px;
-}
-
-.tint .outline:hover {
-  background: white;
 }
 
 /* Inner pages and search */
@@ -632,21 +627,23 @@ input + [role="status"] + details {
   }
 }
 
-/* Footer */
-footer .discord {
+/* Shared Discord buttons */
+.btn.discord {
+  color: white;
   background: #205052;
   border: 0;
   box-shadow: 3px 3px #020f12;
 }
 
-footer .discord:hover {
+.btn.discord:hover {
   background: #286467;
 }
 
-footer .discord:active {
+.btn.discord:active {
   box-shadow: 1px 1px #020f12;
 }
 
+/* Footer */
 footer nav {
   flex-wrap: wrap;
   gap: 12px 26px;
@@ -719,10 +716,6 @@ header nav a[href="store.html"]:before {
 
 .toggle[aria-expanded="true"]:before {
   filter: brightness(0) invert(1);
-}
-
-.tint .discord:before, .tint .discord:after {
-  filter: brightness(.2);
 }
 
 .play:before, .discord:after {
