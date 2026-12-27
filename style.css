@@ -209,13 +209,7 @@ nav a:last-child:hover {
 
 .hero-background {
   z-index: -1;
-}
-
-.hero-background img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  background: url("images/header-bg.png") center / cover no-repeat;
 }
 
 /* Blend 35% of the blurred image over the original. */
