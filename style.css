@@ -184,7 +184,7 @@ nav a:last-child:hover {
   gap: 6%;
 }
 
-/* The night sky and stepped banks stay behind the welcome text. */
+/* Welcome banner */
 .hero {
   text-align: center;
   isolation: isolate;
@@ -199,41 +199,37 @@ nav a:last-child:hover {
   justify-content: center;
 }
 
-.hero:before {
-  content: "";
+.hero-background,
+.hero-background::before,
+.hero-background::after {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle, #ffd16642, transparent 10px) 0 0 / 274px 174px,
-    linear-gradient(#ffe599, #ffe599) 135px 85px / 4px 4px no-repeat,
-    radial-gradient(circle, #ffe599 1.8px, transparent 2px) 0 0 / 274px 174px,
-    radial-gradient(circle, #9fdcd3aa 1.3px, transparent 2px) 57px 28px / 161px 113px;
-  mask-image: linear-gradient(90deg, black 10%, transparent 40% 60%, black 90%);
-}
-
-.skyline, .skyline:before, .skyline:after {
-  position: absolute;
-  inset: auto 0 0;
   pointer-events: none;
 }
 
-.skyline {
-  height: 100%;
+.hero-background {
   z-index: -1;
 }
 
-.skyline:before, .skyline:after {
-  content: "";
-  height: 47%;
-  background: #235552;
-  clip-path: polygon(0 0, 6% 0, 6% 15%, 10% 15%, 10% 30%, 15% 30%, 15% 42%, 21% 42%, 21% 62%, 29% 62%, 29% 78%, 36% 78%, 36% 90%, 65% 90%, 65% 72%, 74% 72%, 74% 50%, 80% 50%, 80% 36%, 85% 36%, 85% 22%, 92% 22%, 92% 8%, 100% 8%, 100% 100%, 0 100%);
+.hero-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.skyline:after {
-  transform: scaleX(-1);
-  height: 32%;
-  background: linear-gradient(#123c3c, #0b292f);
+/* Blend 35% of the blurred image over the original. */
+.hero-background::before {
+  content: "";
+  z-index: 1;
+  backdrop-filter: blur(8px);
+  opacity: 0.35;
+}
+
+.hero-background::after {
+  content: "";
+  z-index: 2;
+  background: linear-gradient(90deg, #031d244d, #031d24bf 45% 55%, #031d244d);
 }
 
 /* Typography */
@@ -723,10 +719,6 @@ header nav a[href="store.html"]:before {
 }
 
 @media(max-width:850px) {
-  .skyline {
-    height: 65%;
-  }
-
   .split {
     gap: 4%;
   }
@@ -771,10 +763,6 @@ header nav a[href="store.html"]:before {
 
   header nav a {
     height: 40px;
-  }
-
-  .skyline {
-    height: 38%;
   }
 
   .split {
