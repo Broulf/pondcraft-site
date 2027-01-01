@@ -571,7 +571,22 @@ input {
   border: none;
   border-radius: var(--radius);
   box-shadow: inset 1px 2px white, 5px 5px #97b29c, 10px 20px 60px #00171680;
-  width: min(92%,410px);
+  width: min(92%,450px);
+}
+
+@media (max-width: 470px) {
+  #play {
+    padding-inline: 14px;
+  }
+
+  #play .server-address .btn {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .server-address code {
+    font-size: 12px;
+  }
 }
 
 [popover]::backdrop {
