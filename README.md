@@ -6,6 +6,7 @@ Open `index.html` in a browser. Edit any page in your editor, save, and refresh.
 
 | Change | File | Find |
 | --- | --- | --- |
+| Logo, homepage title and welcome illustration | images/ | pondcraft-minimal.png, Pondcraft_A.svg and pond.svg |
 | Welcome text and screenshots | index.html | Welcome banner, Server features, Community |
 | Discord invite | index.html | discord.gg/ (replace all three links) |
 | Server addresses and ports | index.html | BEGIN connection |
@@ -22,7 +23,7 @@ Open `index.html` in a browser. Edit any page in your editor, save, and refresh.
 
 Examples inside HTML comments are inactive. Remove the surrounding `<!--` and `-->`, replace the example address, and delete the old availability message. For voting, duplicate the entire link for each site.
 
-Put photos in `images/`. Replace the contents of the white box with its image tag. Keep the outer div and describe the actual picture in the alt text.
+Put photos in `images/`. Replace the image tag inside the appropriate `.art` block. Keep the outer div and describe the actual picture in the alt text.
 
 ```html
 <div class="art">
