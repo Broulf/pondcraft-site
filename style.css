@@ -268,9 +268,9 @@ h1 {
 }
 
 h1 .nameplate {
-  width: 5.7em;
-  height: auto;
-  vertical-align: -0.14em;
+  width: auto;
+  height: .9em;
+  vertical-align: -.12em;
 }
 
 h2 {
