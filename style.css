@@ -23,19 +23,21 @@
   --ink: #092e39;
   --deep: #072735;
   --muted: #364f57;
-  --pond: #005d59;
+  --pond: #005653;
   --water: #007c98;
-  --lime: #d9e936;
-  --sky: #adddec;
-  --mist: #d5e8e7;
-  --line: #b4cfce;
+  --lime: #c9df42;
+  --sky: #a1cfe0;
+  --page: #dfeaec;
+  --mist: #c7dce1;
+  --line: #abc4ca;
+  --surface: #f0f6fa;
   --cut: 12px;
   --corner: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 }
 
 body {
   margin: 0;
-  background: #edf5f4;
+  background: var(--page);
   color: var(--ink);
   font: 16px/1.55 "Bricolage Grotesque", "Segoe UI", sans-serif;
   min-height: 100vh;
@@ -106,9 +108,12 @@ header, footer {
 .brand {
   gap: 10px;
   font-size: 28px;
+  line-height: 1;
+}
+
+footer .brand {
   font-weight: 800;
   letter-spacing: -.04em;
-  line-height: 1;
 }
 
 .brand img {
@@ -156,9 +161,12 @@ h1, h2, h3, p {
   margin: 0;
 }
 
-h1, h2, h3, h4, h5, h6 {
+header .brand, h1, h2, h3, h4, h5, h6 {
   font-family: "Lilita One", "Bricolage Grotesque", sans-serif;
   font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -208,7 +216,7 @@ p {
 
 /* Landscape */
 .hero {
-  background: var(--sky) url("images/pond.svg?v=3#compact") center bottom / 100% 100% no-repeat;
+  background: var(--sky) url("images/pond.svg?v=4#compact") center bottom / 100% 100% no-repeat;
   min-height: clamp(300px, 39vw - 185px, 465px);
   display: grid;
   align-items: center;
@@ -277,7 +285,7 @@ p {
   height: 100%;
   aspect-ratio: 2.2;
   max-width: 45%;
-  background: url("images/pond.svg?v=3") 90% center / cover no-repeat;
+  background: url("images/pond.svg?v=4") 90% center / cover no-repeat;
   clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -314,7 +322,7 @@ p {
 }
 
 header nav a:last-child:hover, header nav a:last-child[aria-current] {
-  background: white;
+  background: var(--surface);
 }
 
 .btn:focus-visible, header nav a:last-child:focus-visible {
@@ -323,7 +331,7 @@ header nav a:last-child:hover, header nav a:last-child[aria-current] {
 }
 
 .hero .discord, footer .discord {
-  background: white;
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -373,12 +381,12 @@ header nav a:last-child:hover, header nav a:last-child[aria-current] {
 }
 
 .cosmetics {
-  background: #daf4ff;
+  background: #cce5f2;
   padding: 2.5rem;
 }
 
 .keys {
-  background: #e4f4ce;
+  background: #d5e7c8;
   padding: 2.5rem;
   image-rendering: pixelated;
 }
@@ -472,6 +480,7 @@ details .more, [popover] .more {
 }
 
 input {
+  background: var(--surface);
   border: 1px solid #749a99;
   color: var(--deep);
   padding: 11px 14px;
@@ -517,7 +526,7 @@ input + [role="status"] + details {
 [popover] {
   margin: auto;
   max-height: 90vh;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   padding: clamp(18px, 4vw, 32px);
   border: 0;
@@ -714,7 +723,7 @@ header nav a:last-child::before {
 
   .hero {
     --scene-height: clamp(112px, 66vw - 94px, 242px);
-    background: var(--sky) url("images/pond.svg?v=3#sky") center bottom / 100% var(--scene-height) no-repeat;
+    background: var(--sky) url("images/pond.svg?v=4#sky") center bottom / 100% var(--scene-height) no-repeat;
     padding: 20px 0 calc(var(--scene-height) + 6px);
     min-height: 0;
     text-align: center;

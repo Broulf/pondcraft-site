@@ -157,4 +157,6 @@
     <use xlink:href="#rushes" transform="translate(116 559) scale(.87)"/>
   </g>
   <path fill="#005956" d="M0 550v-91q41 23 54 74 28-51 67-65-27 31-36 73 47-39 117-38-43 14-67 47zm1440 0v-91q-40 24-44 66-23-30-56-32 41 33 39 57z"/>
+  <!-- Match the tinted sky to the sky color in style.css. -->
+  <rect width="1440" height="550" fill="#122d50" opacity=".08"/>
 </svg>
