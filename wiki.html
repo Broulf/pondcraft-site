@@ -7,7 +7,9 @@
   <title>Wiki | Pondcraft</title>
   <link rel="stylesheet" href="assets/bootstrap-grid.min.css">
   <link rel="stylesheet" href="style.css?v=20270102-9">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="wiki.css?v=2">
+  <script defer src="site.js?v=2"></script>
+  <script defer src="wiki.js"></script>
 </head>
 <body>
   <!-- BEGIN header -->
@@ -35,46 +37,256 @@
       <div class="wrap">
         <div class="tag">Player Guides</div>
         <h1>Pondcraft Wiki</h1>
-        <p>Connection help, common commands and survival tips.</p>
+        <p>Find plugin guides, commands and answers to common questions.</p>
       </div>
     </section>
 
-    <div class="wrap section narrow">
-      <div class="section-heading">
-        <input type="search" placeholder="Search guides" aria-label="Search guides" hidden>
-        <p role="status" hidden>No matches. Try another keyword.</p>
-        <button class="btn play" popovertarget="play">Play</button>
+    <div class="wrap section wiki">
+      <aside class="wiki-sidebar">
+        <div class="wiki-filters" hidden>
+          <h2 id="topics">Browse guides</h2>
+          <a class="more" href="#support">Need help?</a>
+          <div class="topic-list" role="group" aria-labelledby="topics"></div>
+        </div>
+        <div class="wiki-support" id="support">
+          <h2>Need help?</h2>
+          <p>Tell staff which server you’re on, what you tried and any message you saw. Share coordinates privately.</p>
+          <a class="more" href="https://discord.gg/2QHwwGSCma" target="_blank" rel="noopener noreferrer">Ask on Discord</a>
+        </div>
+      </aside>
+
+      <div class="wiki-content">
+        <div class="wiki-tools">
+          <input type="search" placeholder="Search guides" aria-label="Search guides" hidden>
+          <button class="btn play" popovertarget="play">Play</button>
+        </div>
+        <p class="wiki-note">Commands may vary by server, world and rank. Replace placeholders like <code>&lt;player&gt;</code> with a name.</p>
+        <p role="status" hidden></p>
+        <button class="more reset-search" hidden>Clear all filters</button>
+
+        <section class="guide-group">
+          <h2>Claims &amp; travel</h2>
+          <details id="lands">
+            <summary>Lands <span>Claim land and invite builders</span></summary>
+            <p>Stand where you want to build. Check <code>/lands map</code> for existing claims. Use <code>/claim</code> for your first claim, then <code>/lands view</code> to see the borders.</p>
+            <h3>How do I expand my land?</h3>
+            <p>If you manage multiple lands, select the right one with <code>/lands edit &lt;name&gt;</code>. Stand in the next unclaimed chunk and run <code>/lands claim</code>. For a larger area, use <code>/lands selection</code>, mark two corners and run <code>/lands claim</code>. Check any cost before confirming.</p>
+            <h3>How can a friend build with me?</h3>
+            <p>Run <code>/trust &lt;player&gt;</code>. Your friend can check <code>/lands invites menu</code> for a pending invitation. Use <code>/lands</code> to review their role. Only trust players you want to give access to your build.</p>
+            <h3>Why can’t a trusted friend place blocks?</h3>
+            <p>Check <code>/lands view here</code>. A subarea can have its own members and permissions. Check that area’s build permissions in the land menu. To revoke access to the whole land, use <code>/untrust &lt;player&gt;</code>.</p>
+            <a class="more" href="https://wiki.incredibleplugins.com/lands/players" target="_blank" rel="noopener noreferrer">Lands player guide</a>
+          </details>
+
+          <details id="essentials">
+            <summary>Essentials <span>Set homes and request teleports</span></summary>
+            <p>Stand somewhere safe at your base. Run <code>/sethome base</code> to save the spot, then use <code>/home base</code> to return. You can replace <code>base</code> with a different name.</p>
+            <h3>How do I teleport to a friend?</h3>
+            <p>Send <code>/tpa &lt;player&gt;</code>. The other player can use <code>/tpaccept</code> or <code>/tpdeny</code>. Check the sender’s name before accepting a request.</p>
+            <h3>Why did my teleport fail?</h3>
+            <p>Check chat for an expired request, cooldown or movement warning. Stand still during a countdown. If a home is missing, check its spelling and that you’re on the server where you saved it.</p>
+            <a class="more" href="https://www.essentialsx.net/commands" target="_blank" rel="noopener noreferrer">EssentialsX commands</a>
+          </details>
+        </section>
+
+        <section class="guide-group">
+          <h2>Shops &amp; rewards</h2>
+          <details id="bloomshop">
+            <summary>Bloom Shop <span>Buy and sell items at the server market</span></summary>
+            <p>Run <code>/shop</code>, choose a market and browse the categories. Check the prices on a product, then left-click to buy or right-click to sell. Adjust the quantity and review the total before confirming.</p>
+            <h3>Why can I buy an item but not sell it?</h3>
+            <p>Each product has separate buying and selling options. Look for a sell price. If the shop doesn’t buy that item, you can offer it to another player through <a href="#bloomtrade">Bloom Trade</a>.</p>
+            <h3>Why didn’t my purchase go through?</h3>
+            <p>Check your balance against the total for the entire order and make room in your inventory. If you selected stacks by mistake, cancel and choose a smaller quantity. Check chat for any access restrictions.</p>
+            <a class="more" href="https://modrinth.com/mod/bloom-shop" target="_blank" rel="noopener noreferrer">Bloom Shop guide</a>
+          </details>
+
+          <details id="bloomtrade">
+            <summary>Bloom Trade <span>Exchange items, money and XP with players</span></summary>
+            <p>Send <code>/trade &lt;player&gt;</code> or sneak and right-click a player. The recipient can use <code>/trade accept</code> or <code>/trade deny</code>. Put items on your side of the menu and check both offers before confirming.</p>
+            <h3>How do I offer money or experience levels?</h3>
+            <p>If available, select Money or XP and enter the amount in chat when prompted. XP uses levels. Enter <code>0</code> to remove that amount or <code>cancel</code> to keep the previous offer.</p>
+            <h3>Why did the countdown stop?</h3>
+            <p>Changing either offer clears both confirmations. Review the new items and amounts, then confirm again. Right-click an offered shulker box to inspect its contents. Use <code>/trade cancel</code> to end the trade or withdraw a request.</p>
+            <a class="more" href="https://modrinth.com/mod/bloom-trade" target="_blank" rel="noopener noreferrer">Bloom Trade guide</a>
+          </details>
+
+          <details id="bloomcrates">
+            <summary>Bloom Crates <span>Preview rewards and use crate keys</span></summary>
+            <p>Left-click a reward crate to see the prizes and their drop chances. When you’re ready, hold the matching key and right-click the crate. Wait for the reel to stop to see which reward you won.</p>
+            <h3>Why won’t my key open the crate?</h3>
+            <p>Check the key’s name and description against the crate. A key only works on crates assigned to it. Look for a cooldown message in chat before trying again.</p>
+            <h3>What if I didn’t receive my reward?</h3>
+            <p>Read the prize description and check chat. Some rewards apply a perk instead of adding an item to your inventory. If it’s still missing, share the crate name, prize, opening time and a screenshot with staff on Discord.</p>
+            <a class="more" href="https://modrinth.com/project/bloom-crates" target="_blank" rel="noopener noreferrer">Bloom Crates guide</a>
+          </details>
+        </section>
+
+        <section class="guide-group">
+          <h2>Farming &amp; mining</h2>
+          <details id="clickvillagers">
+            <summary>Click Villagers <span>Move villagers and manage trades</span></summary>
+            <p>To pick up an unclaimed villager you’re allowed to move, sneak and right-click with an empty hand. Leave a free inventory slot. Place the villager head on a safe block to release the villager.</p>
+            <h3>How do I claim a villager?</h3>
+            <p>If claiming is enabled, sneak and right-click with a shovel. Sneak and right-click your claimed villager to open its menu. Look for trading partners to give a friend trading access.</p>
+            <h3>Why do I see a menu instead of picking up the villager?</h3>
+            <p>A claimed villager can open its management menu. Check the owner and available actions. If another player owns the villager, ask them to move it or grant access.</p>
+            <a class="more" href="https://modrinth.com/plugin/clickvillagers" target="_blank" rel="noopener noreferrer">Click Villagers guide</a>
+          </details>
+
+          <details id="farmassistreboot">
+            <summary>FarmAssistReboot <span>Automatically replant crops</span></summary>
+            <p>Carry matching seeds or planting items before you harvest. Try breaking fully grown wheat with wheat seeds in your inventory. Check the farmland for a new seedling.</p>
+            <h3>How do I switch auto-replant on or off?</h3>
+            <p>If available, run <code>/farmassist toggle</code> once and check the confirmation in chat. Test one crop before harvesting the rest of the field.</p>
+            <h3>Why did some crops stay empty?</h3>
+            <p>Check your supplies. Carrots and potatoes need the matching vegetables, while beetroot needs beetroot seeds. Crop types, maturity rules and enabled worlds can vary. Replant any gaps in shared fields by hand.</p>
+            <a class="more" href="https://github.com/sarhatabaot/FarmAssistReboot" target="_blank" rel="noopener noreferrer">FarmAssistReboot guide</a>
+          </details>
+
+          <details id="veinminer">
+            <summary>VeinMiner <span>Mine connected ore blocks</span></summary>
+            <p>Equip the right pickaxe for the ore. In sneak mode, hold Sneak while breaking one block to mine connected blocks of the same type. Try a small vein first and check the ground for lava or drops.</p>
+            <h3>How do I mine just one block?</h3>
+            <p>Release Sneak if you use sneak mode. If your version supports <code>/veinminer toggle</code>, use it to switch the feature off and check the confirmation before mining.</p>
+            <h3>Why did only one ore break?</h3>
+            <p>Check your activation mode, tool durability and whether the blocks connect. Some tools or ores may be excluded, and large veins may stop at a block limit.</p>
+            <a class="more" href="https://www.spigotmc.org/resources/veinminer.12038/" target="_blank" rel="noopener noreferrer">VeinMiner guide</a>
+          </details>
+
+          <details id="wildstacker">
+            <summary>WildStacker <span>Understand mob, item and spawner stacks</span></summary>
+            <p>Nearby matching mobs or dropped items can merge into one visible stack. If a count appears above a cow, for example, it tells you how many cows that stack represents.</p>
+            <h3>Did my farm lose animals?</h3>
+            <p>Look for changes in the stack count as animals move together. A single visible mob can represent several animals. If the count looks wrong, record the mob type, location and counts before and after the change.</p>
+            <h3>Why won’t two stacks merge?</h3>
+            <p>Check their distance and type. Mobs with different traits or items with different names or enchantments may stay separate. Where spawner stacking is enabled, nearby matching spawners can also combine.</p>
+            <a class="more" href="https://wiki.bg-software.com/wildstacker/overview/entities-stacker" target="_blank" rel="noopener noreferrer">WildStacker guide</a>
+          </details>
+        </section>
+
+        <section class="guide-group">
+          <h2>Survival &amp; recovery</h2>
+          <details id="bloomnightvision">
+            <summary>Bloom Night Vision <span>See in dark caves and at night</span></summary>
+            <p>Run <code>/nv</code> to turn on night vision without a potion. Run the same command again to turn it off.</p>
+            <h3>Do I still need torches?</h3>
+            <p>Yes, if you want to light up your base or prevent mobs that spawn in darkness. Night vision changes what you see. It leaves the actual light level unchanged.</p>
+            <h3>Why isn’t night vision working?</h3>
+            <p>Check the chat confirmation to see whether you just switched it off. If the command is unknown or access is denied, tell staff which server you joined and include the exact message.</p>
+            <a class="more" href="https://modrinth.com/mod/bloom-night-vision" target="_blank" rel="noopener noreferrer">Bloom Night Vision guide</a>
+          </details>
+
+          <details id="gravesx">
+            <summary>GravesX <span>Find your grave and collect lost items</span></summary>
+            <p>After a death, check chat for a grave location and any time limit. Try <code>/graves list</code> to find your active graves. Bring free inventory space and return to the correct dimension.</p>
+            <h3>How do I get my gear back?</h3>
+            <p>Make the area safe, then right-click your grave and follow its prompts. Check your inventory and the grave for anything left behind before you leave.</p>
+            <h3>What if I can’t find my grave?</h3>
+            <p>Check the death message, world and coordinates. A grave may have expired or failed to form. Save a screenshot and report the time and location privately on Discord. See <a href="#inventoryrollbackplus">InventoryRollbackPlus</a> for backup help.</p>
+            <a class="more" href="https://modrinth.com/mod/gravesx" target="_blank" rel="noopener noreferrer">GravesX guide</a>
+          </details>
+
+          <details id="inventoryrollbackplus">
+            <summary>InventoryRollbackPlus <span>Ask staff about missing inventory</span></summary>
+            <p>InventoryRollbackPlus can save snapshots of a player’s inventory at events such as death, login, logout or a world change. If you died, check your <a href="#gravesx">GravesX grave</a> first.</p>
+            <h3>How do I request a recovery?</h3>
+            <p>Contact staff privately on Discord. Include your Minecraft name, server, world, approximate time with time zone, what happened and which items are missing. Mention anything you already recovered.</p>
+            <h3>Is a restore guaranteed?</h3>
+            <p>No. Staff need to check whether a suitable backup exists. Older snapshots can be replaced over time, so report the issue promptly. A rollback can also affect items gained since the snapshot.</p>
+            <a class="more" href="https://modrinth.com/plugin/inventoryrollbackplus" target="_blank" rel="noopener noreferrer">InventoryRollbackPlus overview</a>
+          </details>
+
+          <details id="preventstabby">
+            <summary>PreventStabby <span>Manage PvP and combat restrictions</span></summary>
+            <p>Use <code>/pvp help</code> to see available controls. Where personal PvP settings are enabled, <code>/pvp off</code> requests protection and <code>/pvp on</code> enables combat. Read the confirmation before continuing.</p>
+            <h3>Why can’t I fight another player?</h3>
+            <p>Check that both players want to fight and have PvP enabled. World rules, land protections and temporary protection after joining or teleporting may still block damage.</p>
+            <h3>Why can’t I teleport or change PvP settings?</h3>
+            <p>A combat timer or cooldown may be active. Wait for it to end and stay connected. Logging out during combat can carry a penalty. PvP protection doesn’t make you safe from ordinary survival hazards.</p>
+            <a class="more" href="https://github.com/YouHaveTrouble/PreventStabby/wiki/Commands" target="_blank" rel="noopener noreferrer">PreventStabby commands</a>
+          </details>
+
+          <details id="quests">
+            <summary>Quests <span>Start objectives and check progress</span></summary>
+            <p>Run <code>/quests</code> and follow the menu or command list. Choose a quest, read its requirements and confirm that it has started before gathering items or hunting mobs.</p>
+            <h3>Where can I see my active quests?</h3>
+            <p>Look for the active or started list. On versions that offer <code>/quests started</code>, use it to reopen that list. If you see different commands, check <code>/quests help</code>.</p>
+            <h3>Why isn’t my progress increasing?</h3>
+            <p>Read the current objective carefully. Collecting an item, crafting it and delivering it are different tasks. Check the required world, item or mob, then repeat one action and compare the count. Report the quest name and step if it still doesn’t move.</p>
+            <a class="more" href="https://quests.leonardobishop.com/commands-and-permissions" target="_blank" rel="noopener noreferrer">Quests menu and command reference</a>
+          </details>
+        </section>
+
+        <section class="guide-group">
+          <h2>Social &amp; style</h2>
+          <details id="gsit">
+            <summary>GSit <span>Sit on seats and use poses</span></summary>
+            <p>Right-click the top of a stair, slab or carpet with an empty hand to try a seat. Use <code>/sit</code> to sit in place or <code>/lay</code> to lie down where poses are allowed.</p>
+            <h3>How do I stand up?</h3>
+            <p>Use your Sneak key, normally left Shift on Java. If you changed your controls, check the Sneak binding.</p>
+            <h3>How do I stop sitting by accident?</h3>
+            <p>Try <code>/sit toggle</code> to switch right-click seating on or off. If a seat won’t work, check for space above it and try <code>/sit</code> on a clear block.</p>
+            <a class="more" href="https://modrinth.com/plugin/gsit/" target="_blank" rel="noopener noreferrer">GSit controls</a>
+          </details>
+
+          <details id="playerparticles">
+            <summary>PlayerParticles <span>Add or remove cosmetic effects</span></summary>
+            <p>Try <code>/pp gui</code> to open the particle menu. Choose an available effect and style. The effect controls what appears, while the style controls how it moves around your character.</p>
+            <h3>How do I remove my particles?</h3>
+            <p>Remove the active effect in the menu. If you want to clear all your active personal effects, use <code>/pp reset</code>.</p>
+            <h3>Why is an effect missing or invisible?</h3>
+            <p>Check that the effect and style are available to you. If the menu is disabled, try <code>/pp help</code> for command options. If an active effect is hard to see, increase Particles in your video settings.</p>
+            <a class="more" href="https://wiki.rosewooddev.io/PlayerParticles/particle-details/" target="_blank" rel="noopener noreferrer">PlayerParticles guide</a>
+          </details>
+
+          <details id="voicechat">
+            <summary>Voicechat <span>Set up proximity voice and your mic</span></summary>
+            <p>For Simple Voice Chat on Java Edition, install the client mod matching your Minecraft version and mod loader. Launch that profile, join Pondcraft and press <kbd>V</kbd> by default. Pick your microphone and speakers in the setup screen.</p>
+            <h3>How do I use push-to-talk?</h3>
+            <p>Choose Push to Talk and assign a key during setup or in Minecraft’s key bindings. Hold it while speaking. To test proximity chat, stand near a friend and make sure you’re both using local chat.</p>
+            <h3>Why can’t anyone hear me?</h3>
+            <p>Check the microphone test, selected input device, mute status and operating system microphone permission. If the menu won’t open, check for conflicting key bindings. If it shows a disconnected icon, reconnect and report your mod version and server to staff.</p>
+            <h3>Can I use this on Bedrock?</h3>
+            <p>Simple Voice Chat requires the Java client mod. Bedrock players can use Pondcraft’s Discord to talk with friends.</p>
+            <a class="more" href="https://modrepo.de/minecraft/voicechat/wiki/client_setup" target="_blank" rel="noopener noreferrer">Simple Voice Chat setup</a>
+          </details>
+        </section>
+
+        <section class="guide-group" id="connecting">
+          <h2>Getting started</h2>
+          <details id="java">
+            <summary>Connecting with Java Edition</summary>
+            <p>Click Play above to copy the Java address. In Minecraft, open Multiplayer and choose Add Server. Enter Pondcraft as the name, paste the address and select Done. Choose Pondcraft and click Join Server.</p>
+          </details>
+
+          <details id="bedrock">
+            <summary>Connecting with Bedrock Edition</summary>
+            <p>Click Play above for the Bedrock address and port. On devices with Add Server, open Play → Servers → Add Server. Enter Pondcraft as the name, fill in the address and port, then save and join.</p>
+          </details>
+
+          <details id="joining">
+            <summary>Trouble joining?</summary>
+            <p>Check the address for extra spaces and confirm you chose the right edition. Check the port on Bedrock and look for maintenance notices in <a href="news.html">News</a>. If you’re still stuck, share the exact error and your game version with staff.</p>
+          </details>
+
+          <details id="commands">
+            <summary>Useful commands</summary>
+            <p>Try <code>/help</code> to see available commands, <code>/list</code> to check who is online and <code>/msg &lt;player&gt; &lt;message&gt;</code> to chat privately where enabled.</p>
+          </details>
+
+          <details id="first-night">
+            <summary>Your first night</summary>
+            <p>Collect logs, craft a workbench and gather stone for tools. Light your shelter with torches and use a bed to set your respawn point before exploring. Check the <a href="rules.html">server rules</a> and the <a href="#lands">Lands guide</a> before settling near another player.</p>
+          </details>
+
+          <details id="reporting">
+            <summary>Reporting a problem</summary>
+            <p>Note the date, time zone, server, location and player names. Include the command or action that caused the problem and any error text. Share screenshots with the moderation team privately on Discord. Keep personal details out of public chat.</p>
+            <a class="more" href="https://discord.gg/2QHwwGSCma" target="_blank" rel="noopener noreferrer">Open Discord</a>
+          </details>
+        </section>
       </div>
-
-      <details>
-        <summary>Connecting with Java Edition</summary>
-        <p>From Multiplayer, choose Add Server. Enter Pondcraft as the name and paste the Java address into Server Address. Select Done, choose Pondcraft and click Join Server.</p>
-      </details>
-
-      <details>
-        <summary>Connecting with Bedrock Edition</summary>
-        <p>On devices with Add Server, open Play → Servers → Add Server. Enter Pondcraft, the Bedrock address and the listed port. Save and select the server to join.</p>
-      </details>
-
-      <details>
-        <summary>Trouble joining?</summary>
-        <p>Check the address for extra spaces and confirm you chose the right edition. Check the port on Bedrock and look for maintenance notices in News.</p>
-      </details>
-
-      <details>
-        <summary>Useful commands</summary>
-        <p>Type /help to see available commands. Use /list to check who is online and /msg followed by a player name and message to chat privately, where enabled.</p>
-      </details>
-
-      <details>
-        <summary>Your first night</summary>
-        <p>Collect logs, craft a workbench and gather stone for tools. Light your shelter with torches and use a bed to set your respawn point before exploring.</p>
-      </details>
-
-      <details>
-        <summary>Reporting a problem</summary>
-        <p>Note the time, location and player names. Send screenshots privately to the moderation team on Discord. Keep personal details out of public chat.</p>
-      </details>
     </div>
   </main>
 
@@ -117,7 +329,7 @@
     </div>
     <p>Port <strong>19132</strong></p>
 
-    <a class="more" href="wiki.html">Connection guide</a>
+    <a class="more" href="wiki.html#connecting">Connection guide</a>
   </div>
   <!-- END connection -->
 </body>

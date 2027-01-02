@@ -6,9 +6,9 @@ menuButton.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", String(!expanded));
 });
 
-// Search only the entries already on the news or wiki page.
+// The wiki handles its own search and topic filters.
 const search = document.querySelector('input[type="search"]');
-if (search) {
+if (search && !search.closest(".wiki")) {
   const entries = document.querySelectorAll("main details");
   const noResults = document.querySelector('main [role="status"]');
   search.hidden = false;

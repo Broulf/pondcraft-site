@@ -1,0 +1,268 @@
+.wiki {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 3fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+}
+
+.wiki [hidden] {
+  display: none;
+}
+
+.wiki-sidebar h2 {
+  font-size: 23px;
+}
+
+.wiki-filters .more {
+  display: none;
+}
+
+.topic-list {
+  display: grid;
+  margin-block: 18px 30px;
+  gap: 4px;
+}
+
+.topic-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 11px 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.topic-list span {
+  font-size: 14px;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-list button:hover {
+  background: var(--mist);
+}
+
+.topic-list button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  clip-path: var(--corner);
+  outline-offset: -4px;
+}
+
+.topic-list [aria-pressed="true"] span {
+  color: var(--lime);
+}
+
+.wiki-support {
+  padding: 20px;
+  background: var(--mist);
+  clip-path: var(--corner);
+}
+
+.wiki-support p, .wiki-note, .wiki [role="status"] {
+  font-size: 14px;
+}
+
+.wiki-support .more, .reset-search {
+  margin-top: 12px;
+}
+
+.wiki-tools {
+  display: flex;
+  gap: 14px;
+}
+
+.wiki-tools input {
+  flex: 1;
+  width: auto;
+  padding-left: 44px;
+  background: var(--surface) url("assets/icons/search.svg") 14px center / 20px no-repeat;
+}
+
+.wiki [role="status"] {
+  color: var(--pond);
+  font-weight: 700;
+}
+
+.guide-group {
+  margin-top: 34px;
+}
+
+.guide-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.guide-group h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--water);
+  transform: rotate(45deg);
+  margin-inline: 2px;
+}
+
+.guide-group details {
+  padding: 0;
+  scroll-margin-top: 16px;
+}
+
+.guide-group summary {
+  display: grid;
+  grid-template-columns: minmax(205px, 32%) 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 4px;
+  font-size: 18px;
+}
+
+.guide-group summary:not(:has(span)) {
+  grid-template-columns: 1fr auto;
+}
+
+.guide-group summary span {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+
+.guide-group summary::after {
+  grid-column: -2;
+}
+
+.guide-group details[open] {
+  padding: 0 22px 22px;
+  background: var(--surface);
+  border-left: 4px solid var(--water);
+}
+
+.guide-group details[open] summary {
+  padding-inline: 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.guide-group h3 {
+  font-size: 19px;
+  margin-top: 22px;
+}
+
+.guide-group p {
+  max-width: 72ch;
+  margin-top: 6px;
+}
+
+.guide-group p a {
+  color: var(--pond);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wiki code, .wiki kbd {
+  color: var(--ink);
+  display: inline-block;
+  max-width: 100%;
+  font: inherit;
+  font-weight: 650;
+  font-size: .92em;
+  background: var(--mist);
+  padding-inline: .3em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+@media (min-width: 851px) and (min-height: 680px) {
+  .wiki-sidebar {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+@media (max-width: 850px) {
+  .wiki {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .wiki-sidebar {
+    display: contents;
+  }
+
+  .wiki-filters {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .wiki-filters .more {
+    display: inline-flex;
+  }
+
+  .wiki-support {
+    order: 1;
+  }
+
+  .topic-list {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    margin-block: 12px 0;
+  }
+
+  .topic-list button:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .topic-list button {
+    font-size: 14px;
+    background: var(--mist);
+    padding: 10px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 620px) {
+  .topic-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topic-list span {
+    display: none;
+  }
+
+  .wiki-tools {
+    gap: 8px;
+  }
+
+  .wiki-tools input {
+    padding-inline: 10px;
+    background-image: none;
+  }
+
+  .guide-group h2 {
+    font-size: 24px;
+  }
+
+  .guide-group summary {
+    grid-template-columns: 1fr auto;
+    gap: 3px 10px;
+    padding-block: 14px;
+  }
+
+  .guide-group summary span {
+    grid-column: 1;
+    font-size: 14px;
+  }
+
+  .guide-group summary::after {
+    grid-row: 1;
+  }
+
+  .guide-group details[open] {
+    padding: 0 14px 18px;
+  }
+}

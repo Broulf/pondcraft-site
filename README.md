@@ -1,6 +1,6 @@
 # Editing Pondcraft
 
-Open `index.html` in a browser. Edit any page in your editor, save, and refresh. There is no build step. Keep the HTML files, `assets/`, `images/`, `style.css` and `site.js` together when uploading.
+Open `index.html` in a browser. Edit any page in your editor, save, and refresh. There is no build step. Keep the HTML files, `assets/`, `images/`, `style.css`, `site.js`, `wiki.css` and `wiki.js` together when uploading.
 
 ## Where to edit
 
@@ -8,12 +8,12 @@ Open `index.html` in a browser. Edit any page in your editor, save, and refresh.
 | --- | --- | --- |
 | Logo, homepage title and welcome illustration | images/ | pondcraft-minimal.png, Pondcraft_A.svg and pond.svg |
 | Welcome text and screenshots | index.html | Welcome banner, Server features, Community |
-| Discord invite | index.html | discord.gg/ (replace all three links) |
+| Discord invite | index.html and wiki.html | discord.gg/ (update the homepage and wiki support links, then run sync.py) |
 | Server addresses and ports | index.html | BEGIN connection |
 | Navigation and copyright | index.html | BEGIN header and BEGIN footer |
 | News posts | news.html | BEGIN news |
 | Rules | rules.html | section class="item" |
-| Wiki answers | wiki.html | details |
+| Wiki guides and FAQs | wiki.html | guide-group and details |
 | Voting links | vote.html | example.com/vote |
 | Application form | apply.html | example.com/apply |
 | Store link and products | store.html | example.com/store and BEGIN products |
@@ -41,4 +41,10 @@ Edit the source file listed above first. Keep the BEGIN and END comments. Run `p
 
 Duplicate a complete `<details>…</details>` block for a new post or guide. Duplicate a complete item section for a new rule. The numbers update automatically. For another product, duplicate a complete Bootstrap column inside the products row.
 
-The Bootstrap grid is bundled locally. Edit the theme in `style.css`. The small `site.js` file handles the collapsible menu, search and copy buttons.
+## Wiki guides
+
+Each `.guide-group` section has a heading and one `<details>` block per guide. Give each guide a unique ID so a link such as `wiki.html#lands` can open it directly. Keep the plugin name first in the summary and put the short description in a span. The topic buttons, counts and search results in `wiki.js` come from these sections. The guides also work without JavaScript.
+
+Keep the IDs `connecting`, `java` and `bedrock` for the Play panel’s connection link. Check commands against the server’s installed versions and permissions when updating plugin guides. The references for Essentials, Quests, VeinMiner and Voicechat use EssentialsX, LeonardoBishop’s Quests, Choco’s VeinMiner and Simple Voice Chat respectively.
+
+The Bootstrap grid is bundled locally. Edit the theme in `style.css` and wiki layout in `wiki.css`. The small `site.js` file handles the collapsible menu, news search and copy buttons.
